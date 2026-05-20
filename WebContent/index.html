@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Online Examination System | Complete Platform</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,sans-serif}
+    body{background:linear-gradient(135deg,#f0f4fa 0%,#d9e2ef 100%);min-height:100vh;padding:20px;color:#1e2b3c}
+    .container{max-width:1400px;margin:0 auto}
+    .card{background:white;border-radius:20px;box-shadow:0 20px 35px -12px rgba(0,0,0,.1);padding:24px 28px;margin-bottom:28px}
+    .home-hero{min-height:86vh;background:linear-gradient(90deg,rgba(13,33,52,.94),rgba(13,33,52,.82),rgba(13,33,52,.45)),url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=80") center/cover;border-radius:0 0 28px 28px;overflow:hidden;padding:22px 34px;display:grid;grid-template-rows:auto 1fr;box-shadow:0 24px 54px rgba(20,42,66,.22)}
+    .home-nav{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;color:white}
+    .brand-mark{font-size:clamp(1.6rem,4vw,3.6rem);font-weight:800;letter-spacing:.2px;line-height:1}
+    .hero-content{max-width:100%;padding:78px 0 58px 8px;color:white;display:grid;grid-template-columns:minmax(0,.95fr) minmax(320px,.72fr);align-items:center;gap:34px}
+    .hero-kicker{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);font-size:.82rem;font-weight:700;margin-bottom:18px}
+    .hero-copy h1{font-size:clamp(2.2rem,5vw,4.8rem);line-height:1.02;max-width:840px;margin-bottom:18px;background:none;color:white;-webkit-text-fill-color:white}
+    .hero-copy p{max-width:720px;font-size:1.05rem;color:rgba(255,255,255,.86);line-height:1.65;margin-bottom:24px}
+    .home-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+    .home-actions button{padding:11px 24px;font-size:.96rem}
+    .home-actions .btn-ghost{color:white;border-color:rgba(255,255,255,.46)}
+    .hero-image-grid{display:grid;grid-template-columns:1fr .74fr;grid-template-rows:170px 170px;gap:14px}
+    .hero-image-card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 16px 34px rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.26)}
+    .hero-image-card.large{grid-row:span 2}
+    .hero-image-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:620px}
+    .home-stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:14px;color:white}
+    .home-stat strong{display:block;font-size:1.35rem;margin-bottom:4px}
+    .split-section{display:grid;grid-template-columns:minmax(0,.88fr) minmax(320px,1fr);gap:28px;align-items:center;background:#f8fbff;padding:38px 34px;border-left:1px solid #dfe8f4;border-right:1px solid #dfe8f4}
+    .split-section img{width:100%;height:320px;object-fit:cover;border-radius:18px;box-shadow:0 14px 30px rgba(27,57,87,.12)}
+    .check-list{display:grid;gap:12px;margin-top:18px}
+    .check-list div{background:white;border:1px solid #e1e9f3;border-radius:14px;padding:13px 15px;color:#44566b;font-weight:600}
+    .website-section{background:white;padding:34px;border-radius:0;border:1px solid #dfe8f4;border-top:0;box-shadow:0 16px 34px rgba(27,57,87,.08)}
+    .website-section h2{text-align:center;margin-bottom:10px}
+    .website-section>p{text-align:center;max-width:720px;margin:0 auto 24px}
+    .website-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .website-card{border:1px solid #e1e9f3;border-radius:16px;overflow:hidden;background:#f8fbff}
+    .website-card img{width:100%;height:150px;object-fit:cover;display:block}
+    .website-card div{padding:16px}
+    .website-card strong{display:block;margin-bottom:8px;color:#1e2b3c}
+    .audience-section{background:white;padding:38px 34px;border:1px solid #dfe8f4;border-top:0;border-radius:0 0 24px 24px}
+    .audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+    .audience-card{background:#f7faff;border:1px solid #e1e9f3;border-radius:16px;padding:20px;min-height:170px}
+    .dashboard-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;border-bottom:2px solid #eef2f8;padding-bottom:15px}
+    h1{font-size:1.9rem;font-weight:700;background:linear-gradient(120deg,#1e2b3c,#2c5368);background-clip:text;-webkit-background-clip:text;color:transparent}
+    h2{font-size:1.5rem;font-weight:600;color:#1e2b3c;margin-bottom:16px}
+    h3{font-weight:600;color:#2c3e50;margin:12px 0 8px}
+    button{background:#2c5f8a;color:white;border:none;padding:8px 18px;border-radius:999px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem}
+    button:hover:not(:disabled){background:#1e405e;transform:translateY(-2px)}
+    button:disabled{background:#aebaca;color:#f7f9fc;cursor:not-allowed;transform:none}
+    .btn-danger{background:#c0392b}
+    .btn-success{background:#27ae60}
+    .btn-warning{background:#e67e22}
+    .btn-ghost{background:transparent;color:#2c5f8a;border:1px solid #b8c9dc}
+    .btn-ghost:hover{color:white}
+    .btn-sm{padding:5px 12px;font-size:.8rem}
+    input,select,textarea{width:100%;padding:10px 14px;border:1px solid #ccd7e6;border-radius:14px;font-size:.9rem;margin-top:6px;margin-bottom:12px;background:white}
+    label{display:block;font-size:.86rem;font-weight:600;color:#3b4a5d;margin-top:4px}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:#2c5f8a;box-shadow:0 0 0 3px rgba(44,95,138,.2)}
+    table{width:100%;border-collapse:collapse;background:white;border-radius:16px;overflow:hidden}
+    th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #e2e8f0}
+    th{background:#eef2fa;color:#1e2b3c}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+    .form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .exam-card{background:#fefefe;border-radius:18px;padding:18px;box-shadow:0 4px 12px rgba(0,0,0,.05);border:1px solid #eef2f8;margin:12px 0}
+    .flex-between{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .mt-2{margin-top:12px}
+    .mt-4{margin-top:20px}
+    .muted{color:#6c7a89;font-size:.9rem}
+    .badge{display:inline-block;background:#e2eaf1;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:700;margin:2px}
+    .badge-open{background:#def8e9;color:#1d7b45}
+    .badge-upcoming{background:#fff2d9;color:#8a5400}
+    .badge-closed{background:#fde2df;color:#a83225}
+    .question-block{background:#f8fafd;padding:16px;border-radius:18px;margin-bottom:20px;border:1px solid #e6edf5}
+    .options label{display:block;margin:8px 0;cursor:pointer;font-weight:500}
+    .options input[type="radio"]{width:auto;margin:0 8px 0 0}
+    .timer{font-size:1.8rem;font-weight:800;font-family:monospace;background:#1e2b3c;color:white;display:inline-block;padding:6px 20px;border-radius:999px}
+    .login-reg-box{max-width:550px;margin:40px auto}
+    .tab-buttons{display:flex;gap:12px;margin-bottom:24px;border-bottom:1px solid #ddd;padding-bottom:12px}
+    .tab-btn{background:none;color:#2c5f8a;border-radius:999px;padding:8px 20px;font-weight:600}
+    .tab-btn.active{background:#2c5f8a;color:white}
+    .hide{display:none!important}
+    footer{text-align:center;margin-top:30px;font-size:.8rem;color:#6c7a89}
+    .captcha-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+    .captcha-box{background:#f0f2f5;padding:12px 16px;border-radius:14px;font-family:monospace;font-size:1.5rem;font-weight:bold;letter-spacing:4px;border:1px solid #ccd7e6;color:#1e405e;flex:1;text-align:center}
+    .verify-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+    .verify-row input{margin-bottom:8px}
+    .verify-row button{white-space:nowrap;margin-top:6px}
+    .toast-stack{position:fixed;right:20px;top:20px;z-index:9999;display:grid;gap:10px;width:min(360px,calc(100vw - 40px))}
+    .toast{background:white;border-left:5px solid #2c5f8a;border-radius:10px;box-shadow:0 18px 35px rgba(20,42,66,.18);padding:13px 42px 13px 15px;color:#1e2b3c;position:relative;animation:toastIn .2s ease-out}
+    .toast strong{display:block;margin-bottom:3px;font-size:.92rem}
+    .toast p{font-size:.86rem;line-height:1.35;color:#44566b;white-space:pre-line}
+    .toast button{position:absolute;right:8px;top:8px;background:transparent;color:#44566b;border:0;padding:4px 8px;border-radius:6px;transform:none}
+    .toast-error{border-left-color:#c0392b}
+    .toast-success{border-left-color:#27ae60}
+    .toast-warning{border-left-color:#e67e22}
+    @keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:820px){
+      .hero-content{grid-template-columns:1fr;padding:52px 0 36px}
+      .hero-image-grid{grid-template-columns:1fr;grid-template-rows:repeat(3,160px)}
+      .hero-image-card.large{grid-row:span 1}
+      .website-cards,.split-section,.audience-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+<div class="container" id="appRoot">
+  <section id="homeSection">
+    <div class="home-hero">
+      <nav class="home-nav"><div class="brand-mark">📚 Online Examination System</div></nav>
+      <div class="hero-content hero-copy">
+        <div>
+          <span class="hero-kicker">Secure online exams for institutes</span>
+          <h1>Conduct exams online with deadlines, marks, and instant results.</h1>
+          <p>Create timed exams, assign to students, set question-wise marks, lock attempts by exam window, and export results.</p>
+          <div class="home-actions"><button id="homeLoginBtn" class="btn-ghost">Login</button><button id="homeRegisterBtn">Create Account</button></div>
+          <div class="home-stats"><div class="home-stat"><strong id="homeOrgCount">1</strong><span>Organizations</span></div><div class="home-stat"><strong id="homeExamCount">0</strong><span>Exams</span></div><div class="home-stat"><strong id="homeUserCount">0</strong><span>Users</span></div></div>
+        </div>
+        <div class="hero-image-grid"><div class="hero-image-card large"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="Students"></div><div class="hero-image-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Learning"></div><div class="hero-image-card"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80" alt="Classroom"></div></div>
+      </div>
+    </div>
+    <div class="split-section"><div><h2>Smart tools for modern assessments</h2><p class="muted">Full examination cycle: registration, exam creation, assignment, timed attempts, auto-marking, and CSV export.</p><div class="check-list"><div>✅ Exam windows with start and end deadlines</div><div>✅ Question-wise marks for flexible evaluation</div><div>✅ Separate dashboards for admin/examiner/student</div><div>✅ CSV result export for records</div></div></div><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=900&q=80" alt="Students"></div>
+    <div class="website-section"><h2>Complete online examination management</h2><p class="muted">Create exams, control access, automatic scoring, deadlines, result tracking all in one place.</p><div class="website-cards"><div class="website-card"><img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=700&q=80" alt="Exam"><div><strong>Create and assign exams</strong><p class="muted">Examiners prepare questions, marks, timers, assign to students.</p></div></div><div class="website-card"><img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=700&q=80" alt="Study"><div><strong>Secure student attempts</strong><p class="muted">Students start only during active deadline window.</p></div></div><div class="website-card"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" alt="Results"><div><strong>Instant results and reports</strong><p class="muted">Scores calculated automatically, CSV export.</p></div></div></div></div>
+    <div class="audience-section"><h2 style="text-align:center;">Designed for institutions, exam teams, and learners</h2><div class="audience-grid"><div class="audience-card"><h3>👑 For administrators</h3><p class="muted">Create organizations, invite users, manage assignments, and monitor submissions.</p></div><div class="audience-card"><h3>📝 For examiners</h3><p class="muted">Build exams with questions, options, correct answers, marks, deadlines.</p></div><div class="audience-card"><h3>🎓 For students</h3><p class="muted">Access assigned exams, complete timed attempts, and review scores.</p></div></div></div>
+  </section>
+
+  <div id="authSection" class="card login-reg-box hide">
+    <div class="flex-between"><div class="tab-buttons"><button id="loginTabBtn" class="tab-btn active">Login</button><button id="registerTabBtn" class="tab-btn">Register</button></div><button id="backHomeBtn" class="btn-sm btn-ghost">🏠 Home</button></div>
+    <div id="loginFormPanel"><input type="text" id="loginUsername" placeholder="Username"><input type="password" id="loginPassword" placeholder="Password"><button id="doLoginBtn" style="width:100%">Login</button><p style="margin-top:16px;font-size:12px;text-align:center;"></p></div>
+    <div id="registerFormPanel" class="hide"><input type="text" id="regName" placeholder="Full Name"><input type="email" id="regEmail" placeholder="Email"><div class="verify-row"><input type="text" id="emailCodeInput" placeholder="Email verification code"><button type="button" id="sendEmailCodeBtn" class="btn-sm">Send Code</button></div><input type="text" id="regUsername" placeholder="Username"><input type="password" id="regPassword" placeholder="Password"><select id="regRole"><option value="admin">Admin (Create Organization)</option><option value="examiner">Examiner (Join Existing)</option><option value="student">Student (Join Existing)</option></select><div id="orgNameGroup"><input type="text" id="regOrgName" placeholder="Organization Name" value="My Institute"></div><div id="orgInviteGroup" style="display:none;"><input type="text" id="orgInviteCode" placeholder="Organization Invite Code"></div><div class="captcha-row"><div class="captcha-box" id="captchaDisplay">ABC123</div><button type="button" id="refreshCaptchaBtn" class="btn-sm">⟳ Refresh</button></div><input type="text" id="captchaInput" placeholder="Enter code"><button id="doRegisterBtn" style="width:100%">Create Account</button></div>
+  </div>
+
+  <div id="adminDashboard" class="hide"><div class="card"><div class="dashboard-header"><h1>👑 Admin Panel <span id="orgNameDisplay" class="badge"></span></h1><button id="adminLogoutBtn" class="btn-danger">Logout</button></div><div class="grid-2"><div><h3>👥 Manage Users</h3><div class="form-row"><input type="text" id="newUserName" placeholder="Full Name"><input type="email" id="newUserEmail" placeholder="Email"><input type="text" id="newUserUsername" placeholder="Username"><input type="password" id="newUserPassword" placeholder="Password"><select id="newUserRole"><option value="student">Student</option><option value="examiner">Examiner</option></select></div><button id="addUserBtn" class="btn-success">➕ Add User</button><div class="mt-4" style="overflow-x:auto;"><table><thead><tr><th>Name</th><th>Email</th><th>Username</th><th>Role</th><th>Actions</th></tr></thead><tbody id="usersTableBody"></tbody></table></div></div><div><h3>📊 Organization Stats</h3><p><strong>Total Exams:</strong> <span id="adminTotalExams">0</span></p><p><strong>Total Submissions:</strong> <span id="adminTotalSubmissions">0</span></p><p><strong>Students:</strong> <span id="adminTotalStudents">0</span></p><hr class="mt-2"><h3>📋 Recent Results</h3><div style="max-height:250px;overflow-y:auto;" id="adminResultsList"></div></div></div><div class="mt-4"><h3>📝 Manage Exam Assignments</h3><div id="adminExamsAssignmentList"></div></div><div class="mt-4 flex-between"><h3>🔑 Organization Invite Code</h3><div><span id="orgInviteCodeDisplay" class="badge" style="background:#2c5f8a;color:white;"></span> <button id="copyInviteBtn" class="btn-sm">📋 Copy</button></div></div></div></div>
+
+  <div id="examinerDashboard" class="hide"><div class="card"><div class="dashboard-header"><h1>📝 Examiner Panel <span id="examinerOrgBadge" class="badge"></span></h1><button id="examinerLogoutBtn" class="btn-danger">Logout</button></div><button id="createExamBtn" class="btn-success">➕ Create New Exam</button><div id="examsListContainer"></div></div><div id="examFormModal" class="hide card"><h3>📝 Create/Edit Exam</h3><input type="text" id="examTitle" placeholder="Exam Title"><textarea id="examDesc" placeholder="Description" rows="2"></textarea><div class="form-row"><div><label>⏱️ Time limit (minutes)</label><input type="number" id="examTimeLimit" value="30" min="1"></div><div><label>📅 Start deadline</label><input type="datetime-local" id="examStartDeadline"></div><div><label>📅 End deadline</label><input type="datetime-local" id="examEndDeadline"></div></div><div id="questionsContainer"></div><button id="addQuestionBtn" class="btn-sm">➕ Add Question</button><div class="mt-2"><label>👥 Assign to Students</label><select id="assignedStudentsSelect" multiple size="4"></select></div><div class="flex-between mt-4"><button id="saveExamBtn" class="btn-success">💾 Save Exam</button><button id="cancelExamBtn" class="btn-warning">❌ Cancel</button></div></div></div>
+
+  <div id="studentDashboard" class="hide"><div id="studentHomeView" class="card"><div class="dashboard-header"><h1>🎓 Student Portal <span id="studentOrgBadge" class="badge"></span></h1><button id="studentLogoutBtn" class="btn-danger">Logout</button></div><h3>📚 Your Assigned Exams</h3><div id="studentExamsList"></div><h3>📊 Your Results</h3><div id="studentResultsList"></div></div><div id="examTakingView" class="hide card"><div class="flex-between"><h2 id="examTakeTitle"></h2><div class="timer" id="examTimer">00:00</div></div><p id="examWindowNotice" class="muted"></p><div id="examQuestionsRender"></div><div class="flex-between mt-4"><button id="submitExamBtn" class="btn-success">✅ Submit Exam</button><button id="cancelExamTakeBtn" class="btn-warning">❌ Cancel</button></div></div><div id="resultFeedbackModal" class="hide card"><div id="feedbackContent"></div><button id="closeFeedbackBtn" class="btn-sm">Close</button></div></div>
+</div>
+<footer>© 2026 Online Examination System | Secure Platform | CAPTCHA Protected Registration</footer>
+
+<script>
+const BASE_URL = window.location.pathname.replace(/\/[^/]*$/, "");
+let currentUser = null;
+let activeExamContext = null;
+let editingExamId = null;
+let currentCaptcha = "";
+let otpEmail = "";
+let db = {
+  organization: null,
+  users: [],
+  exams: [],
+  submissions: [],
+  metrics: { organizations: 0, exams: 0, users: 0 }
+};
+
+async function apiRequest(path, params = null, method = "GET") {
+  const options = { method, headers: {} };
+  if (params) {
+    const body = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (Array.isArray(value)) value.forEach(v => body.append(key, v));
+      else if (value !== undefined && value !== null) body.append(key, value);
+    });
+    options.headers["Content-Type"] = "application/x-www-form-urlencoded; charset=UTF-8";
+    options.body = body.toString();
+  }
+  const response = await fetch(BASE_URL + path, options);
+  const raw = await response.text();
+  let data = null;
+  try {
+    data = raw ? JSON.parse(raw) : {};
+  } catch (error) {
+    const preview = raw.trim().slice(0, 180);
+    throw new Error(`Server returned HTML/error instead of JSON. Status ${response.status}. ${preview}`);
+  }
+  if (!response.ok || data.success === false) throw new Error(data.message || `Request failed with status ${response.status}`);
+  return data;
+}
+
+async function loadServerState() {
+  const data = await apiRequest("/api/state");
+  currentUser = data.currentUser || null;
+  db.organization = data.organization || null;
+  db.users = data.users || [];
+  db.exams = data.exams || [];
+  db.submissions = data.submissions || [];
+  db.metrics = data.metrics || { organizations: 0, exams: 0, users: 0 };
+  updateHomeStats();
+}
+
+function updateHomeStats() {
+  document.getElementById("homeOrgCount").innerText = db.metrics.organizations || 0;
+  document.getElementById("homeExamCount").innerText = db.metrics.exams || 0;
+  document.getElementById("homeUserCount").innerText = db.metrics.users || 0;
+}
+
+function hideAllSections() {
+  ["homeSection","authSection","adminDashboard","examinerDashboard","studentDashboard","examTakingView"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("hide");
+  });
+}
+
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str).replace(/[&<>]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+}
+
+function showToast(message, type = "error", title = "") {
+  const stack = document.getElementById("toastStack");
+  const toast = document.createElement("div");
+  toast.className = `toast toast-${type}`;
+  const resolvedTitle = title || (type === "success" ? "Success" : type === "warning" ? "Check this" : "Something needs attention");
+  toast.innerHTML = `<strong>${escapeHtml(resolvedTitle)}</strong><p>${escapeHtml(message)}</p><button type="button" aria-label="Dismiss">×</button>`;
+  const close = () => toast.remove();
+  toast.querySelector("button").onclick = close;
+  stack.appendChild(toast);
+  setTimeout(close, type === "error" ? 6000 : 3500);
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function requireFields(fields) {
+  for (const field of fields) {
+    const value = document.getElementById(field.id).value.trim();
+    if (!value) throw new Error(field.message);
+  }
+}
+
+function formatDateTime(iso) {
+  if (!iso) return "Not set";
+  try { return new Date(iso).toLocaleString(); } catch (e) { return "Invalid"; }
+}
+
+function toLocalInputValue(iso) {
+  const d = new Date(iso || Date.now());
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function parseLocalDateTime(value) {
+  if (!value || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return null;
+  const [datePart, timePart] = value.split("T");
+  const [year, month, day] = datePart.split("-").map(Number);
+  const [hours, minutes] = timePart.split(":").map(Number);
+  return new Date(year, month - 1, day, hours, minutes, 0, 0);
+}
+
+function getExamTotalMarks(exam) {
+  return (exam.questions || []).reduce((sum, q) => sum + (parseInt(q.marks, 10) || 1), 0);
+}
+
+function getExamStatus(exam) {
+  const now = new Date(), start = new Date(exam.startAt), end = new Date(exam.endAt);
+  if (now < start) return { key:"upcoming", label:"Upcoming", className:"badge-upcoming" };
+  if (now > end) return { key:"closed", label:"Closed", className:"badge-closed" };
+  return { key:"open", label:"Open", className:"badge-open" };
+}
+
+async function showHome() {
+  hideAllSections();
+  document.getElementById("homeSection").classList.remove("hide");
+  await loadServerState();
+}
+
+function showAuth(mode) {
+  hideAllSections();
+  document.getElementById("authSection").classList.remove("hide");
+  if (mode === "register") document.getElementById("registerTabBtn").click();
+  else document.getElementById("loginTabBtn").click();
+  generateCaptcha();
+}
+
+function showDashboard() {
+  hideAllSections();
+  if (!currentUser) {
+    document.getElementById("homeSection").classList.remove("hide");
+    return;
+  }
+  if (currentUser.role === "admin") {
+    document.getElementById("adminDashboard").classList.remove("hide");
+    renderAdminPanel();
+  } else if (currentUser.role === "examiner") {
+    document.getElementById("examinerDashboard").classList.remove("hide");
+    renderExaminerPanel();
+  } else {
+    document.getElementById("studentDashboard").classList.remove("hide");
+    document.getElementById("studentHomeView").classList.remove("hide");
+    document.getElementById("examTakingView").classList.add("hide");
+    document.getElementById("resultFeedbackModal").classList.add("hide");
+    renderStudentPanel();
+  }
+}
+
+function generateCaptcha() {
+  currentCaptcha = Math.random().toString(36).substring(2, 8).toUpperCase();
+  document.getElementById("captchaDisplay").innerText = currentCaptcha;
+}
+
+function refreshCaptcha() {
+  generateCaptcha();
+  document.getElementById("captchaInput").value = "";
+}
+
+function clearEmailOtp() {
+  otpEmail = "";
+  document.getElementById("emailCodeInput").value = "";
+}
+
+async function sendEmailOtp() {
+  const email = document.getElementById("regEmail").value.trim();
+  if (!email) throw new Error("Enter your email before requesting OTP.");
+  if (!isValidEmail(email)) throw new Error("Enter a valid email address before requesting OTP.");
+
+  const data = await apiRequest("/api/otp", { action: "send", email }, "POST");
+  otpEmail = email.toLowerCase();
+  document.getElementById("emailCodeInput").value = "";
+  showToast(`OTP for ${email}: ${data.devOtp}\nIt expires in 10 minutes.`, "success", "Email OTP generated");
+}
+
+async function login(username, password) {
+  if (!username.trim() || !password.trim()) throw new Error("Enter both username and password.");
+  const data = await apiRequest("/api/auth", { action: "login", username, password }, "POST");
+  currentUser = data.currentUser;
+  await loadServerState();
+  showDashboard();
+  showToast(`Welcome back, ${currentUser.name}.`, "success", "Logged in");
+}
+
+async function logout() {
+  if (activeExamContext && activeExamContext.interval) clearInterval(activeExamContext.interval);
+  activeExamContext = null;
+  await apiRequest("/api/auth", { action: "logout" }, "POST");
+  currentUser = null;
+  await showHome();
+}
+
+async function register() {
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const username = document.getElementById("regUsername").value.trim();
+  const password = document.getElementById("regPassword").value.trim();
+  const role = document.getElementById("regRole").value;
+  const inviteCode = document.getElementById("orgInviteCode").value.trim();
+  const orgNameInput = document.getElementById("regOrgName").value.trim();
+  const emailOtp = document.getElementById("emailCodeInput").value.trim();
+  const captchaInput = document.getElementById("captchaInput").value.trim().toUpperCase();
+  requireFields([
+    { id: "regName", message: "Full name is required." },
+    { id: "regEmail", message: "Email is required." },
+    { id: "emailCodeInput", message: "Email OTP is required." },
+    { id: "regUsername", message: "Username is required." },
+    { id: "regPassword", message: "Password is required." },
+    { id: "captchaInput", message: "CAPTCHA is required." }
+  ]);
+  if (!isValidEmail(email)) throw new Error("Enter a valid email address.");
+  if (otpEmail !== email.toLowerCase()) throw new Error("Request a fresh OTP for this email address.");
+  if (!/^\d{6}$/.test(emailOtp)) throw new Error("Email OTP must be a 6-digit code.");
+  if (username.length < 3) throw new Error("Username must be at least 3 characters.");
+  if (password.length < 6) throw new Error("Password must be at least 6 characters.");
+  if (role === "admin" && !orgNameInput) throw new Error("Organization name is required.");
+  if (role !== "admin" && !inviteCode) throw new Error("Invite code is required to join an organization.");
+  if (captchaInput !== currentCaptcha) { refreshCaptcha(); throw new Error("Invalid CAPTCHA. Try the new code."); }
+
+  let orgName = "";
+  if (role === "admin") {
+    orgName = orgNameInput;
+  }
+
+  const data = await apiRequest("/api/auth", {
+    action: "register",
+    name, email, username, password, role, inviteCode, orgName, emailOtp
+  }, "POST");
+
+  if (role === "admin" && data.organization) {
+    showToast(`Organization: ${data.organization.name}. Invite code: ${data.organization.inviteCode}`, "success", "Registration successful");
+  } else {
+    showToast("You can now login.", "success", "Registration successful");
+  }
+  document.getElementById("loginTabBtn").click();
+  ["regName","regEmail","regUsername","regPassword","captchaInput","orgInviteCode","emailCodeInput"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("regOrgName").value = "My Institute";
+  otpEmail = "";
+  refreshCaptcha();
+  await loadServerState();
+}
+
+function renderAdminPanel() {
+  document.getElementById("orgNameDisplay").innerText = db.organization?.name || "";
+  document.getElementById("orgInviteCodeDisplay").innerText = db.organization?.inviteCode || "";
+  document.getElementById("copyInviteBtn").onclick = async () => {
+    await navigator.clipboard.writeText(db.organization?.inviteCode || "");
+    showToast("Invite code copied to clipboard.", "success", "Copied");
+  };
+
+  const students = db.users.filter(u => u.role === "student");
+  document.getElementById("adminTotalExams").innerText = db.exams.length;
+  document.getElementById("adminTotalSubmissions").innerText = db.submissions.length;
+  document.getElementById("adminTotalStudents").innerText = students.length;
+
+  const tbody = document.getElementById("usersTableBody");
+  tbody.innerHTML = "";
+  db.users.filter(u => u.role !== "admin").forEach(user => {
+    const row = tbody.insertRow();
+    row.insertCell(0).innerText = user.name;
+    row.insertCell(1).innerText = user.email;
+    row.insertCell(2).innerText = user.username;
+    row.insertCell(3).innerText = user.role;
+    const delBtn = document.createElement("button");
+    delBtn.innerText = "Delete";
+    delBtn.className = "btn-sm btn-danger";
+    delBtn.onclick = async () => {
+      if (!confirm("Delete user?")) return;
+      await apiRequest("/api/admin", { action: "deleteUser", userId: user.id }, "POST");
+      await loadServerState();
+      renderAdminPanel();
+    };
+    row.insertCell(4).appendChild(delBtn);
+  });
+
+  const assignDiv = document.getElementById("adminExamsAssignmentList");
+  assignDiv.innerHTML = "";
+  db.exams.forEach(exam => {
+    const card = document.createElement("div");
+    card.className = "exam-card";
+    let optionsHtml = `<select multiple class="assign-select" data-examid="${exam.id}" size="3">`;
+    students.forEach(s => {
+      const selected = (exam.assignedStudentIds || []).includes(String(s.id)) ? "selected" : "";
+      optionsHtml += `<option value="${s.id}" ${selected}>${escapeHtml(s.name)} (${escapeHtml(s.username)})</option>`;
+    });
+    optionsHtml += `</select><button class="update-assign btn-sm" data-examid="${exam.id}">🔄 Update</button><button class="export-exam btn-sm" data-examid="${exam.id}">📊 Export CSV</button>`;
+    card.innerHTML = `<strong>📖 ${escapeHtml(exam.title)}</strong> ${getExamStatus(exam).label}<br>${optionsHtml}`;
+    assignDiv.appendChild(card);
+  });
+
+  document.querySelectorAll(".update-assign").forEach(btn => {
+    btn.onclick = async () => {
+      const select = document.querySelector(`.assign-select[data-examid="${btn.dataset.examid}"]`);
+      const assignedStudentIds = Array.from(select.selectedOptions).map(opt => opt.value);
+      await apiRequest("/api/admin", { action: "updateAssignments", examId: btn.dataset.examid, assignedStudentIds }, "POST");
+      await loadServerState();
+      renderAdminPanel();
+      showToast("Exam assignments updated.", "success", "Updated");
+    };
+  });
+
+  document.querySelectorAll(".export-exam").forEach(btn => {
+    btn.onclick = () => window.open(`${BASE_URL}/api/export?examId=${encodeURIComponent(btn.dataset.examid)}`, "_blank");
+  });
+
+  const recentDiv = document.getElementById("adminResultsList");
+  recentDiv.innerHTML = db.submissions.slice(0, 5).map(s => {
+    const exam = db.exams.find(e => String(e.id) === String(s.examId));
+    const student = db.users.find(u => String(u.id) === String(s.studentId));
+    return `<div class="badge">${escapeHtml(student?.name || "")} | ${escapeHtml(exam?.title || "")} | ${s.score}/${s.totalMarks}</div>`;
+  }).join("");
+}
+
+async function addUser() {
+  const name = document.getElementById("newUserName").value.trim();
+  const email = document.getElementById("newUserEmail").value.trim();
+  const username = document.getElementById("newUserUsername").value.trim();
+  const password = document.getElementById("newUserPassword").value.trim();
+  const role = document.getElementById("newUserRole").value;
+  requireFields([
+    { id: "newUserName", message: "User name is required." },
+    { id: "newUserEmail", message: "User email is required." },
+    { id: "newUserUsername", message: "Username is required." },
+    { id: "newUserPassword", message: "Password is required." }
+  ]);
+  if (!isValidEmail(email)) throw new Error("Enter a valid user email address.");
+  if (username.length < 3) throw new Error("Username must be at least 3 characters.");
+  if (password.length < 6) throw new Error("Password must be at least 6 characters.");
+  await apiRequest("/api/admin", { action: "addUser", name, email, username, password, role }, "POST");
+  ["newUserName","newUserEmail","newUserUsername","newUserPassword"].forEach(id => document.getElementById(id).value = "");
+  await loadServerState();
+  renderAdminPanel();
+  showToast(`${name} was added as ${role}.`, "success", "User added");
+}
+
+function renderExaminerPanel() {
+  document.getElementById("examinerOrgBadge").innerText = db.organization?.name || "";
+  const container = document.getElementById("examsListContainer");
+  const myExams = db.exams.filter(e => String(e.createdBy) === String(currentUser.id));
+  container.innerHTML = myExams.length ? "" : "<p>No exams yet. Create one.</p>";
+  myExams.forEach(exam => {
+    const status = getExamStatus(exam);
+    const card = document.createElement("div");
+    card.className = "exam-card";
+    card.innerHTML = `<div class="flex-between"><strong>📖 ${escapeHtml(exam.title)}</strong><span class="badge ${status.className}">${status.label}</span></div><p>${escapeHtml(exam.description || "")}</p><p class="muted">⏱️ ${exam.timeLimit} min | ⭐ ${getExamTotalMarks(exam)} marks | 👥 ${(exam.assignedStudentIds || []).length} students</p><div><button class="edit-exam btn-sm" data-id="${exam.id}">✏️ Edit</button> <button class="delete-exam btn-sm btn-danger" data-id="${exam.id}">🗑️ Delete</button> <button class="view-results btn-sm" data-id="${exam.id}">📊 Results</button> <button class="export-csv btn-sm" data-id="${exam.id}">📥 CSV</button></div>`;
+    container.appendChild(card);
+  });
+  document.querySelectorAll(".edit-exam").forEach(btn => btn.onclick = () => openExamForm(btn.dataset.id));
+  document.querySelectorAll(".delete-exam").forEach(btn => btn.onclick = async () => {
+    if (!confirm("Delete exam?")) return;
+    await apiRequest("/api/exams", { action: "deleteExam", examId: btn.dataset.id }, "POST");
+    await loadServerState();
+    renderExaminerPanel();
+  });
+  document.querySelectorAll(".view-results").forEach(btn => btn.onclick = () => {
+    const subs = db.submissions.filter(s => String(s.examId) === String(btn.dataset.id));
+    if (!subs.length) { showToast("No students have submitted this exam yet.", "warning", "No submissions"); return; }
+    let msg = "";
+    subs.forEach(s => {
+      const student = db.users.find(u => String(u.id) === String(s.studentId));
+      const status = s.resultStatus ? ` - ${s.resultStatus}` : "";
+      msg += `${student?.name || "Student"}: ${s.score}/${s.totalMarks} (${s.percentage}%)${status}\n`;
+    });
+    showToast(msg.trim(), "success", "Exam results");
+  });
+  document.querySelectorAll(".export-csv").forEach(btn => btn.onclick = () => window.open(`${BASE_URL}/api/export?examId=${encodeURIComponent(btn.dataset.id)}`, "_blank"));
+}
+
+function openExamForm(examId) {
+  editingExamId = examId;
+  document.getElementById("examFormModal").classList.remove("hide");
+  const students = db.users.filter(u => u.role === "student");
+  const select = document.getElementById("assignedStudentsSelect");
+  select.innerHTML = students.map(s => `<option value="${s.id}">${escapeHtml(s.name)} (${escapeHtml(s.username)})</option>`).join("");
+
+  if (examId) {
+    const exam = db.exams.find(e => String(e.id) === String(examId));
+    document.getElementById("examTitle").value = exam.title;
+    document.getElementById("examDesc").value = exam.description || "";
+    document.getElementById("examTimeLimit").value = exam.timeLimit;
+    document.getElementById("examStartDeadline").value = toLocalInputValue(exam.startAt);
+    document.getElementById("examEndDeadline").value = toLocalInputValue(exam.endAt);
+    document.getElementById("questionsContainer").innerHTML = "";
+    (exam.questions || []).forEach(q => addQuestionBlock(q.questionText, q.options, q.correctOption, q.marks));
+    Array.from(select.options).forEach(opt => { opt.selected = (exam.assignedStudentIds || []).includes(String(opt.value)); });
+  } else {
+    document.getElementById("examTitle").value = "";
+    document.getElementById("examDesc").value = "";
+    document.getElementById("examTimeLimit").value = "30";
+    const now = new Date();
+    const tomorrow = new Date(now.getTime() + 86400000);
+    document.getElementById("examStartDeadline").value = toLocalInputValue(now);
+    document.getElementById("examEndDeadline").value = toLocalInputValue(tomorrow);
+    document.getElementById("questionsContainer").innerHTML = "";
+    addQuestionBlock("", ["","","",""], 0, 1);
+    Array.from(select.options).forEach(opt => opt.selected = false);
+  }
+}
+
+function addQuestionBlock(qText = "", opts = ["","","",""], correct = 0, marks = 1) {
+  const container = document.getElementById("questionsContainer");
+  const div = document.createElement("div");
+  div.className = "question-block";
+  div.innerHTML = `<input type="text" placeholder="Question" class="q-text" value="${escapeHtml(qText)}"><div class="options"><input type="text" placeholder="Option A" class="opt0" value="${escapeHtml(opts[0])}"><input type="text" placeholder="Option B" class="opt1" value="${escapeHtml(opts[1])}"><input type="text" placeholder="Option C" class="opt2" value="${escapeHtml(opts[2])}"><input type="text" placeholder="Option D" class="opt3" value="${escapeHtml(opts[3])}"></div><div class="form-row"><div><label>Correct answer</label><select class="correct-opt"><option value="0" ${Number(correct)===0?"selected":""}>A</option><option value="1" ${Number(correct)===1?"selected":""}>B</option><option value="2" ${Number(correct)===2?"selected":""}>C</option><option value="3" ${Number(correct)===3?"selected":""}>D</option></select></div><div><label>Marks</label><input type="number" class="q-marks" min="1" value="${marks}"></div></div><button class="remove-btn btn-sm btn-danger">Remove</button>`;
+  container.appendChild(div);
+  div.querySelector(".remove-btn").onclick = () => div.remove();
+}
+
+async function saveExam() {
+  const title = document.getElementById("examTitle").value.trim();
+  const description = document.getElementById("examDesc").value;
+  const timeLimit = document.getElementById("examTimeLimit").value;
+  const startAt = document.getElementById("examStartDeadline").value;
+  const endAt = document.getElementById("examEndDeadline").value;
+  if (!title) throw new Error("Exam title is required.");
+  const parsedTimeLimit = Number(timeLimit);
+  if (!Number.isInteger(parsedTimeLimit) || parsedTimeLimit < 1) throw new Error("Time limit must be at least 1 minute.");
+  if (!startAt || !endAt) throw new Error("Start and end deadlines are required.");
+  const startDate = parseLocalDateTime(startAt);
+  const endDate = parseLocalDateTime(endAt);
+  if (!startDate || !endDate) throw new Error("Please enter valid start and end date/time.");
+  if (endDate.getTime() <= startDate.getTime()) throw new Error("End deadline must be after the start deadline.");
+
+  const blocks = document.querySelectorAll("#questionsContainer .question-block");
+  if (!blocks.length) throw new Error("Add at least one question.");
+
+  const questionText = [], optionA = [], optionB = [], optionC = [], optionD = [], correctOption = [], marks = [];
+  let questionNumber = 1;
+  for (const block of blocks) {
+    const qText = block.querySelector(".q-text").value.trim();
+    const a = block.querySelector(".opt0").value.trim();
+    const b = block.querySelector(".opt1").value.trim();
+    const c = block.querySelector(".opt2").value.trim();
+    const d = block.querySelector(".opt3").value.trim();
+    const markValue = Number(block.querySelector(".q-marks").value);
+    if (!qText) throw new Error(`Question ${questionNumber} text is required.`);
+    if (!a || !b || !c || !d) throw new Error(`Question ${questionNumber} needs all four options.`);
+    const normalizedOptions = [a, b, c, d].map(opt => opt.toLowerCase());
+    if (new Set(normalizedOptions).size < 4) throw new Error(`Question ${questionNumber} has duplicate options.`);
+    if (!Number.isInteger(markValue) || markValue < 1) throw new Error(`Question ${questionNumber} marks must be at least 1.`);
+    questionText.push(qText);
+    optionA.push(a); optionB.push(b); optionC.push(c); optionD.push(d);
+    correctOption.push(block.querySelector(".correct-opt").value);
+    marks.push(String(markValue));
+    questionNumber++;
+  }
+
+  const assignedStudentIds = Array.from(document.getElementById("assignedStudentsSelect").selectedOptions).map(opt => opt.value);
+  if (!assignedStudentIds.length) throw new Error("Assign the exam to at least one student.");
+
+  await apiRequest("/api/exams", {
+    action: "saveExam",
+    examId: editingExamId || "",
+    title, description, timeLimit, startAt, endAt,
+    questionText, optionA, optionB, optionC, optionD, correctOption, marks, assignedStudentIds
+  }, "POST");
+
+  document.getElementById("examFormModal").classList.add("hide");
+  await loadServerState();
+  renderExaminerPanel();
+  showToast("Exam saved successfully.", "success", "Saved");
+}
+
+function renderStudentPanel() {
+  document.getElementById("studentHomeView").classList.remove("hide");
+  document.getElementById("examTakingView").classList.add("hide");
+  document.getElementById("resultFeedbackModal").classList.add("hide");
+  document.getElementById("studentOrgBadge").innerText = db.organization?.name || "";
+  const myExams = db.exams.filter(e => (e.assignedStudentIds || []).includes(String(currentUser.id)));
+  const mySubmissions = db.submissions.filter(s => String(s.studentId) === String(currentUser.id));
+  const examsDiv = document.getElementById("studentExamsList");
+  examsDiv.innerHTML = myExams.length ? "" : "<p>No exams assigned yet.</p>";
+  myExams.forEach(exam => {
+    const submitted = mySubmissions.some(s => String(s.examId) === String(exam.id));
+    const status = getExamStatus(exam);
+    const card = document.createElement("div");
+    card.className = "exam-card";
+    let action = "";
+    if (submitted) action = `<button class="view-result-student" data-examid="${exam.id}">📊 View Result</button>`;
+    else if (status.key === "open") action = `<button class="start-exam" data-examid="${exam.id}">▶️ Start Exam</button>`;
+    else action = `<button disabled>${status.key === "upcoming" ? "⏳ Not Open Yet" : "🔒 Closed"}</button>`;
+    card.innerHTML = `<strong>📖 ${escapeHtml(exam.title)}</strong> <span class="badge ${status.className}">${status.label}</span><p>${escapeHtml(exam.description || "")}</p><p class="muted">⏱️ ${exam.timeLimit} min | ⭐ ${getExamTotalMarks(exam)} marks</p>${action}`;
+    examsDiv.appendChild(card);
+  });
+  document.querySelectorAll(".start-exam").forEach(btn => btn.onclick = () => startExam(btn.dataset.examid));
+  document.querySelectorAll(".view-result-student").forEach(btn => btn.onclick = () => {
+    const sub = mySubmissions.find(s => String(s.examId) === String(btn.dataset.examid));
+    if (sub) showResult(sub);
+  });
+
+  const resultsDiv = document.getElementById("studentResultsList");
+  resultsDiv.innerHTML = mySubmissions.map(s => {
+    const exam = db.exams.find(e => String(e.id) === String(s.examId));
+    const status = s.resultStatus ? ` - ${escapeHtml(s.resultStatus)}` : "";
+    return `<div class="badge result-item" data-subid="${s.id}" style="cursor:pointer">${escapeHtml(exam?.title || "")}: ${s.score}/${s.totalMarks} (${s.percentage}%)${status}</div>`;
+  }).join("");
+  document.querySelectorAll(".result-item").forEach(el => el.onclick = () => {
+    const sub = mySubmissions.find(s => String(s.id) === String(el.dataset.subid));
+    if (sub) showResult(sub);
+  });
+}
+
+function startExam(examId) {
+  const exam = db.exams.find(e => String(e.id) === String(examId));
+  if (!exam) return;
+  const status = getExamStatus(exam);
+  if (status.key !== "open") { showToast("This exam is not available right now.", "warning", "Exam unavailable"); renderStudentPanel(); return; }
+  if (db.submissions.some(s => String(s.examId) === String(examId) && String(s.studentId) === String(currentUser.id))) {
+    showToast("You have already submitted this exam.", "warning", "Already submitted");
+    renderStudentPanel();
+    return;
+  }
+
+  document.getElementById("studentHomeView").classList.add("hide");
+  document.getElementById("examTakingView").classList.remove("hide");
+  document.getElementById("examTakeTitle").innerText = exam.title;
+  document.getElementById("examWindowNotice").innerText = `Closes: ${formatDateTime(exam.endAt)}`;
+
+  const answers = new Array(exam.questions.length).fill("");
+  const container = document.getElementById("examQuestionsRender");
+  container.innerHTML = "";
+  exam.questions.forEach((q, idx) => {
+    const div = document.createElement("div");
+    div.className = "question-block";
+    div.innerHTML = `<p><strong>Q${idx+1}. ${escapeHtml(q.questionText)}</strong> <span class="badge">${q.marks} marks</span></p><div class="options">${q.options.map((opt, optIdx) => `<label><input type="radio" name="q${idx}" value="${optIdx}"> ${String.fromCharCode(65 + optIdx)}. ${escapeHtml(opt)}</label>`).join("")}</div>`;
+    container.appendChild(div);
+    div.querySelectorAll(`input[name="q${idx}"]`).forEach(radio => radio.onchange = () => answers[idx] = radio.value);
+  });
+
+  let timeLeft = Math.min(Number(exam.timeLimit) * 60, Math.max(0, Math.floor((new Date(exam.endAt).getTime() - Date.now()) / 1000)));
+  const timerEl = document.getElementById("examTimer");
+  const paintTimer = () => {
+    timerEl.innerText = `${Math.floor(timeLeft / 60)}:${String(timeLeft % 60).padStart(2, "0")}`;
+    timerEl.style.background = timeLeft <= 60 ? "#c0392b" : "#1e2b3c";
+  };
+  paintTimer();
+  const interval = setInterval(async () => {
+    if (timeLeft <= 0 || getExamStatus(exam).key !== "open") {
+      clearInterval(interval);
+      await submitExam(exam, answers);
+      return;
+    }
+    timeLeft--;
+    paintTimer();
+  }, 1000);
+
+  activeExamContext = { interval, examId };
+  document.getElementById("submitExamBtn").onclick = async () => {
+    clearInterval(interval);
+    await submitExam(exam, answers);
+  };
+  document.getElementById("cancelExamTakeBtn").onclick = () => {
+    clearInterval(interval);
+    activeExamContext = null;
+    document.getElementById("examTakingView").classList.add("hide");
+    document.getElementById("studentHomeView").classList.remove("hide");
+    renderStudentPanel();
+  };
+}
+
+async function submitExam(exam, answers) {
+  const data = await apiRequest("/api/exams", { action: "submitExam", examId: exam.id, answers }, "POST");
+  if (activeExamContext && activeExamContext.interval) clearInterval(activeExamContext.interval);
+  activeExamContext = null;
+  await loadServerState();
+  document.getElementById("examTakingView").classList.add("hide");
+  document.getElementById("studentHomeView").classList.remove("hide");
+  renderStudentPanel();
+  const status = data.submission.resultStatus ? ` | Result: ${data.submission.resultStatus}` : "";
+  showToast(`Score: ${data.submission.score}/${data.submission.totalMarks} (${data.submission.percentage}%)${status}`, "success", "Exam submitted");
+  showResult(data.submission);
+}
+
+function showResult(submission) {
+  const exam = db.exams.find(e => String(e.id) === String(submission.examId));
+  document.getElementById("feedbackContent").innerHTML = `<h3>📊 Exam Result: ${escapeHtml(exam?.title || "")}</h3><p>Score: ${submission.score}/${submission.totalMarks} (${submission.percentage}%)<br>Submitted: ${formatDateTime(submission.submittedAt)}</p><hr>${submission.answersDetail || "No details"}`;
+  document.getElementById("resultFeedbackModal").classList.remove("hide");
+  document.getElementById("closeFeedbackBtn").onclick = () => document.getElementById("resultFeedbackModal").classList.add("hide");
+}
+
+function handleError(error) {
+  showToast(error.message || "Something went wrong", "error");
+}
+
+document.getElementById("homeLoginBtn").onclick = () => showAuth("login");
+document.getElementById("homeRegisterBtn").onclick = () => showAuth("register");
+document.getElementById("backHomeBtn").onclick = () => showHome().catch(handleError);
+document.getElementById("loginTabBtn").onclick = function() {
+  this.classList.add("active");
+  document.getElementById("registerTabBtn").classList.remove("active");
+  document.getElementById("loginFormPanel").classList.remove("hide");
+  document.getElementById("registerFormPanel").classList.add("hide");
+};
+document.getElementById("registerTabBtn").onclick = function() {
+  this.classList.add("active");
+  document.getElementById("loginTabBtn").classList.remove("active");
+  document.getElementById("registerFormPanel").classList.remove("hide");
+  document.getElementById("loginFormPanel").classList.add("hide");
+  refreshCaptcha();
+};
+document.getElementById("doLoginBtn").onclick = async () => {
+  try { await login(document.getElementById("loginUsername").value, document.getElementById("loginPassword").value); }
+  catch (error) { handleError(error); }
+};
+document.getElementById("doRegisterBtn").onclick = async () => {
+  try { await register(); } catch (error) { handleError(error); }
+};
+document.getElementById("sendEmailCodeBtn").onclick = () => sendEmailOtp().catch(handleError);
+document.getElementById("regEmail").oninput = clearEmailOtp;
+document.getElementById("refreshCaptchaBtn").onclick = refreshCaptcha;
+document.getElementById("adminLogoutBtn").onclick = () => logout().catch(handleError);
+document.getElementById("examinerLogoutBtn").onclick = () => logout().catch(handleError);
+document.getElementById("studentLogoutBtn").onclick = () => logout().catch(handleError);
+document.getElementById("addUserBtn").onclick = () => addUser().catch(handleError);
+document.getElementById("createExamBtn").onclick = () => openExamForm(null);
+document.getElementById("addQuestionBtn").onclick = () => addQuestionBlock("", ["","","",""], 0, 1);
+document.getElementById("saveExamBtn").onclick = () => saveExam().catch(handleError);
+document.getElementById("cancelExamBtn").onclick = () => document.getElementById("examFormModal").classList.add("hide");
+document.getElementById("regRole").onchange = function() {
+  document.getElementById("orgNameGroup").style.display = this.value === "admin" ? "block" : "none";
+  document.getElementById("orgInviteGroup").style.display = this.value === "admin" ? "none" : "block";
+};
+document.getElementById("regRole").dispatchEvent(new Event("change"));
+generateCaptcha();
+showHome().then(() => { if (currentUser) showDashboard(); }).catch(handleError);
+</script>
+</body>
+</html>
